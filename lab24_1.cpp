@@ -64,3 +64,37 @@ void List::append(int d){
 }
 
 //Write List::remove() here
+
+void List::remove(int idx) {
+    if (root == NULL) {
+        return; 
+    }
+
+    if (idx == 0) {
+        Node *temp = root;       
+        root = root->next;       
+        delete temp;
+        size--;
+        return;
+    }
+
+    Node *current = root;
+    
+    for (int i = 0; i < idx - 1; i++) {
+        if (current->next == NULL) {
+            return;
+        }
+        current = current->next;
+    }
+
+    Node *temp = current->next;
+    
+    if (temp == NULL) {
+        return;
+    }
+
+    current->next = temp->next;
+    
+    delete temp; 
+    size--;
+}
